@@ -88,6 +88,11 @@ USE flake, ONLY: h_ice_p_flk, h_ml_p_flk, h_snow_p_flk, i_atm_flk,             &
                  i_bot_flk, i_h_flk, i_ice_flk, i_intm_0_h_flk,                &
                  i_intm_h_d_flk, i_snow_flk, i_w_flk
 
+! Switches that configure FLake
+USE flake_configure, ONLY: lflk_botsed_use
+
+USE jules_surface_mod, ONLY: l_flk_absorb_all_rad 
+
 !==============================================================================
 
 IMPLICIT NONE
@@ -160,6 +165,11 @@ DO i = 1, opticpar_water%nband_optic
               EXP(-opticpar_water%extincoef_optic(i) * depth_w)
 END DO
 I_bot_flk = I_w_flk * I_bot_flk
+
+IF (l_flk_absorb_all_rad .AND. .NOT. lflk_botsed_use) THEN
+  ! Force energy conservation 
+  I_bot_flk = 0.0
+END IF
 
 IF (h_ML_p_flk >= h_ML_min_flk) THEN           ! Integral-mean radiation flux over the mixed layer
   I_intm_0_h_flk = 0.0_ireals

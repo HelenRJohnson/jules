@@ -79,6 +79,9 @@ INTEGER, PARAMETER ::                                                          &
 LOGICAL ::                                                                     &
   l_flake_model = .FALSE.,                                                     &
       ! Switch for using the FLake lake model
+  l_flk_absorb_all_rad = .FALSE.,                                              &
+      ! Switch to ensure that all incomming radiation is absorbed before 
+      ! reaching the bottom of the lake to ensure energy conservation. 
   l_epot_corr = .FALSE.,                                                       &
       ! Switch for using a correction to the calculation of potential
       ! evaporation
@@ -295,11 +298,11 @@ REAL(KIND=real_jlslsm) ::                                                      &
 !-----------------------------------------------------------------------------
 NAMELIST  / jules_surface/                                                     &
 ! Switches
-    l_flake_model, l_epot_corr, l_point_data, l_aggregate, l_land_ice_imp,     &
-    l_anthrop_heat_src, anthrop_heat_option, i_modiscopt, all_tiles,           &
-    cor_mo_iter, iscrntdiag, i_aggregate_opt, formdrag, fd_stability_dep,      &
-    fd_hill_option, srf_ex_cnv_gust, l_vary_z0m_soil, l_elev_lw_down,          &
-    l_elev_land_ice, l_urban2t, l_mo_buoyancy_calc,                            &
+    l_flake_model, l_flk_absorb_all_rad, l_epot_corr, l_point_data,            &
+    l_aggregate, l_land_ice_imp, l_anthrop_heat_src, anthrop_heat_option,      &
+    i_modiscopt, all_tiles, cor_mo_iter, iscrntdiag, i_aggregate_opt, formdrag,&
+    fd_stability_dep, fd_hill_option, srf_ex_cnv_gust, l_vary_z0m_soil,        &
+    l_elev_lw_down, l_elev_land_ice, l_urban2t, l_mo_buoyancy_calc,            &
 ! Parameters
     orog_drag_param, beta_cnv_bl, anthrop_heat_mean, hleaf, hwood, beta1,      &
     beta2, fwe_c3, fwe_c4
@@ -522,6 +525,9 @@ CALL jules_print('jules_surface', 'Contents of namelist jules_surface')
 WRITE(lineBuffer, *) '  l_flake_model = ', l_flake_model
 CALL jules_print('jules_surface', lineBuffer)
 
+WRITE(lineBuffer, *) '  l_flk_absorb_all_rad = ', l_flk_absorb_all_rad
+CALL jules_print('jules_surface', lineBuffer)
+
 WRITE(lineBuffer, *) '  l_epot_corr = ', l_epot_corr
 CALL jules_print('jules_surface', lineBuffer)
 
@@ -672,6 +678,7 @@ TYPE :: my_namelist
   REAL(KIND=real_jlslsm) :: fwe_c3
   REAL(KIND=real_jlslsm) :: fwe_c4
   LOGICAL :: l_flake_model
+  LOGICAL :: l_flk_absorb_all_rad
   LOGICAL :: l_epot_corr
   LOGICAL :: l_point_data
   LOGICAL :: l_aggregate
@@ -719,6 +726,7 @@ IF (mype == 0) THEN
   my_nml % fwe_c3             = fwe_c3
   my_nml % fwe_c4             = fwe_c4
   my_nml % l_flake_model      = l_flake_model
+  my_nml % l_flk_absorb_all_rad = l_flk_absorb_all_rad
   my_nml % l_epot_corr        = l_epot_corr
   my_nml % l_point_data       = l_point_data
   my_nml % l_aggregate        = l_aggregate
@@ -756,6 +764,7 @@ IF (mype /= 0) THEN
   fwe_c3             = my_nml % fwe_c3
   fwe_c4             = my_nml % fwe_c4
   l_flake_model      = my_nml % l_flake_model
+  l_flk_absorb_all_rad = my_nml % l_flk_absorb_all_rad
   l_epot_corr        = my_nml % l_epot_corr
   l_point_data       = my_nml % l_point_data
   l_aggregate        = my_nml % l_aggregate
