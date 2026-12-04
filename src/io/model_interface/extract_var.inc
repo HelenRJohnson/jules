@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 #if !defined(UM_JULES)
 ! *****************************COPYRIGHT**************************************
 ! (C) Crown copyright Met Office. All rights reserved.
@@ -2817,6 +2819,21 @@ CASE ( 'lake_h_snow_gb' )
 CASE ( 'lake_albedo_gb' )
   cube_land = cube_from_array(lake_vars%lake_albedo_gb)
   cube = map_from_land(cube_land)
+
+CASE ( 'ts1_lake_gb' )
+  cube_land = cube_from_array(lake_vars%ts1_lake_gb)
+  cube = map_from_land(cube_land)
+
+CASE ( 'i_bot_flk' )
+  cube_land = cube_from_array(lake_vars%i_bot_flk)
+  cube = map_from_land(cube_land)
+
+CASE ( 'sw_down_flake' )
+  cube_land = cube_from_array(lake_vars%sw_down_gb)
+  cube = map_from_land(cube_land)
+
+CASE ( 'surf_ht_flux_lake_ij' )
+  cube = cube_from_array(lake_vars%surf_ht_flux_lake_ij)
 
   !-----------------------------------------------------------------------------
   ! Equivalent neutral winds

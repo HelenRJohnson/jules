@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 !-----------------------------------------------------------
 ! FLake is freely available under the terms of the MIT license.
 !
@@ -59,6 +61,7 @@ SUBROUTINE flake_interface (                                                   &
                              , T_sfc_inout                                     &
                              , TS1_inout                                       &
                              , G_DT_inout                                      &
+                             , I_bot_inout                                     &
 !    .       .       .     !..................!
 !                           trap counters
 !    .       .       .     !..................!
@@ -172,6 +175,7 @@ USE flake           , ONLY:                                                    &
   Q_ice_flk                   , & ! Heat flux through the snow-ice or air-ice interface [W m^{-2}]
   Q_w_flk                     , & ! Heat flux through the ice-water or air-water interface [W m^{-2}]
 !
+  I_bot_flk                   , & ! Radiation flux through the water-bottom sediment interface [W m^{-2}]
   I_atm_flk                   , & ! Radiation flux at the lower boundary of the atmosphere [W m^{-2}],
                                   ! i.e. the incident radiation flux with no regard for the surface albedo
   u_star_w_flk                , & ! Friction velocity in the surface layer of lake water [m s^{-1}]
@@ -220,7 +224,8 @@ REAL(KIND=real_jlslsm), DIMENSION (npts) ::                                    &
  , h_ML_inout          & ! Thickness of the mixed-layer [m]
  , T_sfc_inout         & ! Surface temperature [K]
  , TS1_inout           & ! Lake temperature at 1st 'soil' level [K]
- , G_DT_inout            ! Ground heat flux over delta T [W m-2 K-1]
+ , G_DT_inout          & ! Ground heat flux over delta T [W m-2 K-1]
+ , I_bot_inout           ! Radiation flux at the lake bottom [W m^{-2}]
 
 !  Input (procedure arguments)
 
@@ -394,6 +399,7 @@ DO k = 1,tile_pts
   h_ML_inout(ipts)   = h_ML_out
   T_sfc_inout(ipts)  = T_sfc_n
   albedo_inout(ipts) = point_albedo
+  I_bot_inout(ipts)  = I_bot_flk
 
   IF ( h_ice_out >  0.0 ) THEN
     IF (ABS(tpl_T_f - TS1_inout( ipts )) < EPSILON(0.0)) THEN

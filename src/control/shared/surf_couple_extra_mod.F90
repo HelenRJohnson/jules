@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 MODULE surf_couple_extra_mod
 ! *****************************COPYRIGHT****************************************
 ! (c) Crown copyright, Met Office. All rights reserved.
@@ -1282,6 +1284,7 @@ CASE ( jules )
                            ,lake_vars%lake_t_sfc_gb                            &
                            ,lake_vars%ts1_lake_gb                              &
                            ,lake_vars%g_dt_gb                                  &
+                           ,lake_vars%i_bot_flk                                &
                            ,trap_frozen                                        &
                            ,trap_unfrozen )
 

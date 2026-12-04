@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 #if !defined(UM_JULES)
 ! *****************************COPYRIGHT**************************************
 ! (C) Crown copyright Met Office. All rights reserved.
@@ -9694,5 +9696,57 @@ DATA metadata(749) / var_metadata(                                             &
     "Water abstracted from reservoirs",                                        &
 ! Units
     "kg s-1"                                                                   &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for ts1_lake_gb
+!-----------------------------------------------------------------------------
+DATA metadata(750) / var_metadata(                                             &
+! String identifier
+    'ts1_lake_gb',                                                             &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Average temperature of lake-ice, lake and soil sandwich",                 &
+! Units
+    "K"                                                                        &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for i_bot_flk
+!-----------------------------------------------------------------------------
+DATA metadata(751) / var_metadata(                                             &
+! String identifier
+    'i_bot_flk',                                                               &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Radiation flux at the lake bottom",                                       &
+! Units
+    "W m-2"                                                                    &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for surf_ht_flux_lake_ij
+!-----------------------------------------------------------------------------
+DATA metadata(752) / var_metadata(                                             &
+! String identifier
+    'surf_ht_flux_lake_ij',                                                    &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Net downward surface heat flux over lake fraction",         &
+! Units
+    "W m-2"                                                                    &
+  ) /
+!-----------------------------------------------------------------------------
+! Metadata for sw_down_flake
+!-----------------------------------------------------------------------------
+DATA metadata(753) / var_metadata(                                             &
+! String identifier
+    'sw_down_flake',                                                           &
+! Variable type
+    var_type_surface,                                                          &
+! Long name
+    "Downwelling shortwave irradiance on lake tile, input to FLake",           &
+! Units
+    "W m-2"                                                                    &
   ) /
 #endif

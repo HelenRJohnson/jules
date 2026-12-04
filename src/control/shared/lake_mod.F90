@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 ! *****************************COPYRIGHT*******************************
 ! (C) Crown copyright Met Office. All rights reserved.
 ! For further details please refer to the file COPYRIGHT.txt
@@ -98,6 +100,8 @@ TYPE :: lake_data_type
                               ! "average" temperature of
                               ! lake-ice, lake and soil sandwich
                               ! (K).
+  REAL(KIND=real_jlslsm), DIMENSION(:), ALLOCATABLE :: I_BOT_FLK
+                              ! radiation flux at the lake bottom (W m^-2)
   REAL(KIND=real_jlslsm), DIMENSION(:), ALLOCATABLE :: NUSSELT_gb
                                     ! Nusselt number
   REAL(KIND=real_jlslsm), DIMENSION(:), ALLOCATABLE :: G_DT_gb
@@ -134,6 +138,7 @@ TYPE :: lake_type
   REAL, POINTER :: lake_h_mxl_gb(:)
   REAL, POINTER :: lake_t_sfc_gb(:)
   REAL, POINTER :: ts1_lake_gb(:)
+  REAL, POINTER :: i_bot_flk(:)
   REAL, POINTER :: nusselt_gb(:)
   REAL, POINTER :: g_dt_gb(:)
   REAL, POINTER :: hcon_lake(:)
@@ -204,6 +209,7 @@ ALLOCATE(lake_data%lake_h_ice_gb(land_pts))
 ALLOCATE(lake_data%lake_h_mxl_gb(land_pts))
 ALLOCATE(lake_data%lake_t_sfc_gb(land_pts))
 ALLOCATE(lake_data%ts1_lake_gb(land_pts))
+ALLOCATE(lake_data%i_bot_flk(land_pts))
 ALLOCATE(lake_data%nusselt_gb(land_pts))
 ALLOCATE(lake_data%g_dt_gb(land_pts))
 ALLOCATE(lake_data%hcon_lake(temp_size))
@@ -228,6 +234,7 @@ lake_data%lake_h_ice_gb(:)        = 0.0
 lake_data%lake_h_mxl_gb(:)        = 0.0
 lake_data%lake_t_sfc_gb(:)        = 0.0
 lake_data%ts1_lake_gb(:)          = 0.0
+lake_data%i_bot_flk(:)            = 0.0
 lake_data%nusselt_gb(:)           = 0.0
 lake_data%g_dt_gb(:)              = 0.0
 lake_data%hcon_lake(:)            = 0.0
@@ -282,6 +289,7 @@ DEALLOCATE(lake_data%lake_h_ice_gb)
 DEALLOCATE(lake_data%lake_h_mxl_gb)
 DEALLOCATE(lake_data%lake_t_sfc_gb)
 DEALLOCATE(lake_data%ts1_lake_gb)
+DEALLOCATE(lake_data%i_bot_flk)
 DEALLOCATE(lake_data%nusselt_gb)
 DEALLOCATE(lake_data%g_dt_gb)
 DEALLOCATE(lake_data%hcon_lake)
@@ -341,6 +349,7 @@ lake_vars%lake_h_ice_gb => lake_data%lake_h_ice_gb
 lake_vars%lake_h_mxl_gb => lake_data%lake_h_mxl_gb
 lake_vars%lake_t_sfc_gb => lake_data%lake_t_sfc_gb
 lake_vars%ts1_lake_gb => lake_data%ts1_lake_gb
+lake_vars%i_bot_flk => lake_data%i_bot_flk
 lake_vars%nusselt_gb => lake_data%nusselt_gb
 lake_vars%g_dt_gb => lake_data%g_dt_gb
 lake_vars%hcon_lake => lake_data%hcon_lake
@@ -395,6 +404,7 @@ NULLIFY(lake_vars%lake_h_ice_gb)
 NULLIFY(lake_vars%lake_h_mxl_gb)
 NULLIFY(lake_vars%lake_t_sfc_gb)
 NULLIFY(lake_vars%ts1_lake_gb)
+NULLIFY(lake_vars%i_bot_flk)
 NULLIFY(lake_vars%nusselt_gb)
 NULLIFY(lake_vars%g_dt_gb)
 NULLIFY(lake_vars%hcon_lake)

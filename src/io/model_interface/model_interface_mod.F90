@@ -1,3 +1,5 @@
+! Some of the content of this file has been produced with the assistance of
+! Met Office Github Copilot Business - Claude Sonnet 5.5
 #if !defined(UM_JULES)
 ! *****************************COPYRIGHT**************************************
 ! (C) Crown copyright Met Office. All rights reserved.
@@ -177,7 +179,7 @@ END TYPE var_metadata
 ! or output. The CABLE land surface model adds 10 prognostics for tiled
 ! soil/snow prognostics.
 
-INTEGER, PARAMETER :: n_vars = 749
+INTEGER, PARAMETER :: n_vars = 753
 TYPE(var_metadata) :: metadata(n_vars)
 
 ! Include the metadata DATA statement
