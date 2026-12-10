@@ -1206,7 +1206,7 @@ CASE ( jules )
     END IF
     ! End of standalone Jules code
 #endif
-    
+
     ! End of code excluded from LFRic builds
 #else
     ! These variables are intent out and so must be initialised for LFRic to
@@ -1220,7 +1220,7 @@ CASE ( jules )
 
     ! End of bespoke LFRic code
 #endif
-    
+
     !-----------------------------------------------------------------------
     !     call to the FLake interface
     !-----------------------------------------------------------------------

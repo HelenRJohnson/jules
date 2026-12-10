@@ -22,7 +22,7 @@ USE ereport_mod, ONLY: ereport
 USE log_mod,     ONLY: log_event, log_scratch_space, log_level_warning
 
 USE jules_surface_mod, ONLY: l_anthrop_heat_src, anthrop_heat_option, dukes,   &
-                             l_aggregate, l_elev_land_ice,      &
+                             l_aggregate, l_elev_land_ice,                     &
                              l_elev_lw_down, l_point_data
 
 USE jules_water_resources_mod, ONLY: l_water_resources
